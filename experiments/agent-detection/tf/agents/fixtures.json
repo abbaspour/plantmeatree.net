@@ -1,0 +1,298 @@
+{
+  "base": {
+    "ZoneName": "plantmeatree.net",
+    "ClientRequestHost": "www.plantmeatree.net",
+    "ClientRequestPath": "/",
+    "ClientRequestScheme": "https",
+    "ClientRequestUserAgent": "",
+    "ClientIP": "198.51.100.7",
+    "ClientIPClass": "unknown",
+    "ClientASN": 64500,
+    "VerifiedBotCategory": "",
+    "RequestHeaders": {},
+    "ResponseHeaders": {}
+  },
+  "cases": [
+    {
+      "name": "duet: Claude-Agent UA from an address in Anthropic's SAIL list",
+      "input": {
+        "ClientIP": "34.31.25.14",
+        "RequestHeaders": {
+          "user-agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko;compatible; Claude-Agent/1.0) Chrome/154.0.0.0 Safari/537.36",
+          "sec-ch-ua": "\"Chromium\";v=\"154\", \"Not?A_Brand\";v=\"99\"",
+          "sec-ch-ua-platform": "\"Linux\""
+        }
+      },
+      "expect": { "AgentName": "Anthropic Duet", "AgentConfidence": "ip-verified", "evidence": ["ua", "ip-list"] }
+    },
+    {
+      "name": "duet: the same UA from an unlisted address is only a claim",
+      "input": {
+        "RequestHeaders": {
+          "user-agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko;compatible; Claude-Agent/1.0) Chrome/154.0.0.0 Safari/537.36",
+          "sec-ch-ua": "\"Chromium\";v=\"154\"",
+          "sec-ch-ua-platform": "\"Linux\""
+        }
+      },
+      "expect": { "AgentName": "Anthropic Duet", "AgentConfidence": "ua-claim" }
+    },
+    {
+      "name": "duet: UA matching is case-blind",
+      "input": {
+        "RequestHeaders": { "user-agent": "Mozilla/5.0 CLAUDE-AGENT/1.0", "sec-ch-ua": "\"Chromium\";v=\"154\"" }
+      },
+      "expect": { "AgentName": "Anthropic Duet", "AgentConfidence": "ua-claim" }
+    },
+    {
+      "name": "spark: Google-Agent UA from Google's IPv4 range",
+      "input": {
+        "ClientIP": "136.122.1.1",
+        "RequestHeaders": {
+          "user-agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko; compatible; Google-Agent; +https://developers.google.com/crawling/docs/crawlers-fetchers/google-agent) Chrome/154.0.0.0 Safari/537.36",
+          "sec-ch-ua": "\"Chromium\";v=\"154\""
+        }
+      },
+      "expect": { "AgentName": "Gemini Spark", "AgentConfidence": "ip-verified" }
+    },
+    {
+      "name": "spark: Google-Agent UA from Google's IPv6 range",
+      "input": {
+        "ClientIP": "2001:4860:c::5",
+        "RequestHeaders": { "user-agent": "Mozilla/5.0 (compatible; Google-Agent; +https://developers.google.com/crawling/docs/crawlers-fetchers/google-agent)" }
+      },
+      "expect": { "AgentName": "Gemini Spark", "AgentConfidence": "ip-verified" }
+    },
+    {
+      "name": "spark: an address just outside Google's /124 is not in the list",
+      "input": {
+        "ClientIP": "2001:4860:c::ff",
+        "RequestHeaders": { "user-agent": "Mozilla/5.0 (compatible; Google-Agent; +https://developers.google.com/crawling/docs/crawlers-fetchers/google-agent)" }
+      },
+      "expect": { "AgentName": "Gemini Spark", "AgentConfidence": "ua-claim" }
+    },
+    {
+      "name": "spark: Google-Agent UA from elsewhere is only a claim",
+      "input": {
+        "RequestHeaders": { "user-agent": "Mozilla/5.0 (compatible; Google-Agent; +https://developers.google.com/crawling/docs/crawlers-fetchers/google-agent)" }
+      },
+      "expect": { "AgentName": "Gemini Spark", "AgentConfidence": "ua-claim" }
+    },
+    {
+      "name": "spark: Signature-Agent in Google's dictionary form",
+      "input": {
+        "RequestHeaders": {
+          "user-agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/154.0.0.0 Safari/537.36",
+          "sec-ch-ua": "\"Chromium\";v=\"154\"",
+          "signature-agent": "g=\"https://agent.bot.goog\""
+        }
+      },
+      "expect": { "AgentName": "Gemini Spark", "AgentConfidence": "signed-claim", "evidence": ["signature-agent"] }
+    },
+    {
+      "name": "dots: ChatGPT's quoted Signature-Agent",
+      "input": {
+        "RequestHeaders": {
+          "user-agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/138.0.0.0 Safari/537.36",
+          "sec-ch-ua": "\"Chromium\";v=\"138\"",
+          "sec-ch-ua-platform": "\"macOS\"",
+          "signature-agent": "\"https://chatgpt.com\"",
+          "signature-input": "sig1=(\"@authority\" \"@method\" \"@path\" \"signature-agent\");created=1;keyid=\"x\";tag=\"web-bot-auth\";alg=\"ed25519\""
+        }
+      },
+      "expect": { "AgentName": "OpenAI Dots", "AgentConfidence": "signed-claim" }
+    },
+    {
+      "name": "dots: the same with Cloudflare's own verification",
+      "input": {
+        "VerifiedBotCategory": "AI Agent",
+        "RequestHeaders": {
+          "user-agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/138.0.0.0 Safari/537.36",
+          "sec-ch-ua": "\"Chromium\";v=\"138\"",
+          "signature-agent": "\"https://chatgpt.com\""
+        }
+      },
+      "expect": { "AgentName": "OpenAI Dots", "AgentConfidence": "cf-verified", "evidence": ["cf-verified"] }
+    },
+    {
+      "name": "muse: Signature-Agent muse.ai with a Poppy header",
+      "input": {
+        "RequestHeaders": {
+          "user-agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36",
+          "sec-ch-ua": "\"Chromium\";v=\"157\"",
+          "signature-agent": "https://muse.ai",
+          "poppy-version": "1.0"
+        }
+      },
+      "expect": { "AgentName": "Meta Muse", "AgentConfidence": "signed-claim", "evidence": ["signature-agent", "poppy"] }
+    },
+    {
+      "name": "muse: X-Agent header on an API call",
+      "input": { "RequestHeaders": { "user-agent": "python-httpx/0.28", "x-agent": "Muse" } },
+      "expect": { "AgentName": "Meta Muse", "AgentConfidence": "ua-claim" }
+    },
+    {
+      "name": "muse: a look-alike signer host is not Muse",
+      "input": {
+        "RequestHeaders": {
+          "user-agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/157.0.0.0 Safari/537.36",
+          "sec-ch-ua": "\"Chromium\";v=\"157\"",
+          "signature-agent": "https://muse.ai.evil.example"
+        }
+      },
+      "expect": { "AgentName": "Other signed agent", "AgentConfidence": "signed-claim" }
+    },
+    {
+      "name": "grok: GrokAgent UA",
+      "input": { "RequestHeaders": { "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/150.0.0.0 Safari/537.36 GrokAgent/1.0", "sec-ch-ua": "\"Chromium\";v=\"150\"", "sec-ch-ua-platform": "\"Windows\"" } },
+      "expect": { "AgentName": "Grok Bot", "AgentConfidence": "ua-claim" }
+    },
+    {
+      "name": "grok: the old cursorusercontent.com signature",
+      "input": { "RequestHeaders": { "user-agent": "Mozilla/5.0 Chrome/150.0.0.0", "sec-ch-ua": "\"Chromium\";v=\"150\"", "signature-agent": "\"https://cursorusercontent.com\"" } },
+      "expect": { "AgentName": "Grok Bot", "AgentConfidence": "signed-claim" }
+    },
+    {
+      "name": "openclaw: web_fetch defaults (Chrome 122 on macOS, markdown first, no client hints)",
+      "input": {
+        "RequestHeaders": {
+          "user-agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 14_7_2) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0.0.0 Safari/537.36",
+          "accept": "text/markdown, text/html;q=0.9, */*;q=0.1",
+          "accept-language": "en-US,en;q=0.9"
+        }
+      },
+      "expect": { "AgentName": "OpenClaw", "AgentConfidence": "fingerprint", "evidence": ["markdown-accept", "no-client-hints"] }
+    },
+    {
+      "name": "openclaw: the same UA with client hints is a browser, not web_fetch",
+      "input": {
+        "RequestHeaders": {
+          "user-agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 14_7_2) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0.0.0 Safari/537.36",
+          "accept": "text/html,application/xhtml+xml",
+          "sec-ch-ua": "\"Chromium\";v=\"122\"",
+          "sec-ch-ua-platform": "\"macOS\""
+        }
+      },
+      "expect": { "AgentName": null }
+    },
+    {
+      "name": "other signed agent: Browserbase",
+      "input": {
+        "RequestHeaders": {
+          "user-agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/150.0.0.0 Safari/537.36",
+          "sec-ch-ua": "\"Chromium\";v=\"150\"",
+          "signature-agent": "\"https://www.browserbase.com\""
+        }
+      },
+      "expect": { "AgentName": "Other signed agent", "AgentConfidence": "signed-claim" }
+    },
+    {
+      "name": "other AI agent: ClaudeBot",
+      "input": { "RequestHeaders": { "user-agent": "Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; ClaudeBot/1.0; +claudebot@anthropic.com)" } },
+      "expect": { "AgentName": "Other AI agent", "AgentConfidence": "ua-claim" }
+    },
+    {
+      "name": "other AI agent: an address in Anthropic's API egress range",
+      "input": { "ClientIP": "160.79.105.1", "RequestHeaders": { "user-agent": "python-httpx/0.28" } },
+      "expect": { "AgentName": "Other AI agent", "AgentConfidence": "ip-verified" }
+    },
+    {
+      "name": "poppy: discovery fetch of poppy.json",
+      "input": { "ClientRequestPath": "/.well-known/poppy.json", "RequestHeaders": { "user-agent": "python-requests/2.32" } },
+      "expect": { "AgentName": "Poppy agent (unattributed)", "AgentConfidence": "fingerprint", "evidence": ["discovery-path"] }
+    },
+    {
+      "name": "poppy: Poppy-Version header on a request with no signature",
+      "input": { "ClientRequestPath": "/api/products", "RequestHeaders": { "user-agent": "node", "poppy-version": "1.0" } },
+      "expect": { "AgentName": "Poppy agent (unattributed)", "AgentConfidence": "fingerprint", "evidence": ["poppy"] }
+    },
+    {
+      "name": "automation: HeadlessChrome",
+      "input": {
+        "RequestHeaders": {
+          "user-agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/153.0.0.0 Safari/537.36",
+          "sec-ch-ua": "\"HeadlessChrome\";v=\"153\", \"Chromium\";v=\"153\""
+        }
+      },
+      "expect": { "AgentName": "Unattributed automation", "AgentConfidence": "fingerprint", "evidence": ["headless"] }
+    },
+    {
+      "name": "automation: a UA platform that contradicts the client hints, from a hosting network",
+      "input": {
+        "ClientASN": 13335,
+        "RequestHeaders": {
+          "user-agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/138.0.0.0 Safari/537.36",
+          "sec-ch-ua": "\"Chromium\";v=\"138\"",
+          "sec-ch-ua-platform": "\"Linux\""
+        }
+      },
+      "expect": { "AgentName": "Unattributed automation", "evidence": ["ch-mismatch"] }
+    },
+    {
+      "name": "no label: the same mismatch from an ordinary network",
+      "input": {
+        "RequestHeaders": {
+          "user-agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/138.0.0.0 Safari/537.36",
+          "sec-ch-ua": "\"Chromium\";v=\"138\"",
+          "sec-ch-ua-platform": "\"Linux\""
+        }
+      },
+      "expect": { "AgentName": null }
+    },
+    {
+      "name": "no label: an ordinary Chrome on a Mac",
+      "input": {
+        "RequestHeaders": {
+          "user-agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/154.0.0.0 Safari/537.36",
+          "accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+          "sec-ch-ua": "\"Chromium\";v=\"154\", \"Google Chrome\";v=\"154\", \"Not?A_Brand\";v=\"99\"",
+          "sec-ch-ua-platform": "\"macOS\"",
+          "sec-fetch-site": "none",
+          "sec-fetch-mode": "navigate"
+        }
+      },
+      "expect": { "AgentName": null }
+    },
+    {
+      "name": "no label: Firefox sends no client hints",
+      "input": { "RequestHeaders": { "user-agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10.15; rv:134.0) Gecko/20100101 Firefox/134.0" } },
+      "expect": { "AgentName": null }
+    },
+    {
+      "name": "no label: a verified search crawler with a Chrome-like UA",
+      "input": {
+        "ClientIPClass": "searchEngine",
+        "VerifiedBotCategory": "Search Engine Crawler",
+        "RequestHeaders": { "user-agent": "Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; Googlebot/2.1; +http://www.google.com/bot.html) Chrome/154.0.0.0 Safari/537.36" }
+      },
+      "expect": { "AgentName": null }
+    },
+    {
+      "name": "null safety: no headers at all",
+      "input": { "RequestHeaders": null },
+      "expect": { "AgentName": null }
+    },
+    {
+      "name": "null safety: no client address",
+      "input": { "ClientIP": null, "RequestHeaders": { "user-agent": "Mozilla/5.0 (compatible; Google-Agent; +https://developers.google.com/crawling/docs/crawlers-fetchers/google-agent)" } },
+      "expect": { "AgentName": "Gemini Spark", "AgentConfidence": "ua-claim" }
+    },
+    {
+      "name": "null safety: a malformed IPv4 address",
+      "input": { "ClientIP": "1.2.3", "RequestHeaders": { "user-agent": "Mozilla/5.0 (compatible; Google-Agent; +https://developers.google.com/crawling/docs/crawlers-fetchers/google-agent)" } },
+      "expect": { "AgentName": "Gemini Spark", "AgentConfidence": "ua-claim" }
+    },
+    {
+      "name": "null safety: no ASN, no class, no path, no scheme",
+      "input": { "ClientASN": null, "ClientIPClass": null, "ClientRequestPath": null, "ClientRequestScheme": null, "VerifiedBotCategory": null, "RequestHeaders": { "user-agent": "curl/8.7" } },
+      "expect": { "AgentName": null }
+    },
+    {
+      "name": "zone: another zone's record is dropped",
+      "input": {
+        "ZoneName": "other.example",
+        "RequestHeaders": { "user-agent": "Mozilla/5.0 CLAUDE-AGENT/1.0" }
+      },
+      "expect": { "filtered": true }
+    }
+  ]
+}

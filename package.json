@@ -1,0 +1,17 @@
+{
+  "name": "plantmeatree",
+  "private": true,
+  "description": "plantmeatree.net: plant a tree from the web, ChatGPT, Claude, Gemini or a Personal Agent",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "typecheck": "pnpm -r --if-present typecheck",
+    "test": "pnpm -r --if-present test"
+  },
+  "devDependencies": {
+    "typescript": "^5.9.0"
+  }
+}

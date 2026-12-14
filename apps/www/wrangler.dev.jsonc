@@ -1,0 +1,28 @@
+// Local development only: `make dev`. State lives in apps/www/.wrangler/state. Production config is rendered by `make config`.
+{
+  "name": "plantmeatree-www-dev",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-11-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "plantmeatree",
+      "database_id": "00000000-0000-0000-0000-000000000000",
+      "migrations_dir": "../../db/migrations"
+    }
+  ],
+  "r2_buckets": [{ "binding": "IMAGES", "bucket_name": "plantmeatree-images" }],
+  "kv_namespaces": [{ "binding": "CACHE", "id": "cache-dev" }],
+  "vars": {
+    "ORIGIN": "http://localhost:8787",
+    "AUTH_ISSUER": "https://auth.plantmeatree.net/",
+    "API_AUDIENCE": "https://www.plantmeatree.net",
+    "WEB_CLIENT_ID": "dev-web-client",
+    "DEV_ALLOW_HTTP": "true",
+    "EMAIL_FROM": "plantmeatree <orders@plantmeatree.net>",
+    "BUSINESS_NAME": "plantmeatree",
+    "BUSINESS_ABN": "00 000 000 000",
+    "ECHO_ENABLED": "true"
+  }
+}

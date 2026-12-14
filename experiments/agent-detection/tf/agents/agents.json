@@ -1,0 +1,81 @@
+{
+  "agents": [
+    {
+      "id": "muse",
+      "name": "Meta Muse",
+      "signature_agents": ["muse.ai"],
+      "ua_regex": "muse-",
+      "headers": { "x-agent": "muse" },
+      "ip_list": null,
+      "sql": null
+    },
+    {
+      "id": "dots",
+      "name": "OpenAI Dots",
+      "signature_agents": ["chatgpt.com"],
+      "ua_regex": null,
+      "headers": {},
+      "ip_list": null,
+      "sql": null
+    },
+    {
+      "id": "spark",
+      "name": "Gemini Spark",
+      "signature_agents": ["agent.bot.goog"],
+      "ua_regex": "google-agent",
+      "headers": {},
+      "ip_list": "google-agent",
+      "sql": null
+    },
+    {
+      "id": "duet",
+      "name": "Anthropic Duet",
+      "signature_agents": [],
+      "ua_regex": "claude-agent",
+      "headers": {},
+      "ip_list": "claude-agent",
+      "sql": null
+    },
+    {
+      "id": "grok",
+      "name": "Grok Bot",
+      "signature_agents": ["cursorusercontent.com"],
+      "ua_regex": "grokagent",
+      "headers": {},
+      "ip_list": null,
+      "sql": null
+    },
+    {
+      "id": "instinct",
+      "name": "Instinct",
+      "signature_agents": [],
+      "ua_regex": null,
+      "headers": {},
+      "ip_list": null,
+      "sql": null
+    },
+    {
+      "id": "openclaw",
+      "name": "OpenClaw",
+      "signature_agents": [],
+      "ua_regex": null,
+      "headers": {},
+      "ip_list": null,
+      "sql": "strpos(_ua, 'intel mac os x 14_7_2') > 0 AND strpos(_ua, 'chrome/122.0.0.0') > 0 AND starts_with(_accept, 'text/markdown') AND _chua = ''"
+    }
+  ],
+  "other_ai_ua_regex": "chatgpt-user|oai-searchbot|gptbot|claude-user|claudebot|claude-searchbot|perplexity|meta-external|meta-webindexer|duckassistbot",
+  "other_ai_ip_lists": ["anthropic-egress"],
+  "poppy_paths": ["/.well-known/poppy.json", "/poppy/"],
+  "hosting_asns": [13335, 54113, 15169, 396982, 16509, 14618, 8075, 14061, 24940, 16276, 63949, 20473],
+  "ip_sources": {
+    "google-agent": "https://developers.google.com/static/crawling/ipranges/user-triggered-agents.json",
+    "claude-agent": "https://claude.com/.well-known/sail"
+  },
+  "static_ip_lists": {
+    "anthropic-egress": {
+      "source": "https://platform.claude.com/docs/en/api/ip-addresses (outbound)",
+      "ipv4": ["160.79.104.0/21", "153.61.208.0/20"]
+    }
+  }
+}

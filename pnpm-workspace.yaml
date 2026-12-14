@@ -1,0 +1,15 @@
+packages:
+  - apps/*
+  - packages/*
+
+# Build scripts we allow. Everything else stays blocked.
+allowBuilds:
+  esbuild: true
+  workerd: true
+  # postinstall of an Auth0 SDK dependency; not needed
+  browser-tabs-lock: false
+  # only prints a donation banner
+  core-js-pure: false
+
+minimumReleaseAgeExclude:
+  - '@jsr/abbaspour__poppy-rs@0.1.0'

@@ -1,0 +1,30 @@
+{
+  "name": "@plantmeatree/www",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "typecheck": "pnpm --filter @plantmeatree/widgets build && tsc --noEmit",
+    "test": "pnpm --filter @plantmeatree/widgets build && vitest run"
+  },
+  "dependencies": {
+    "@abbaspour/poppy-rs": "jsr:^0.1.0",
+    "@modelcontextprotocol/ext-apps": "^2.0.4",
+    "@modelcontextprotocol/server": "^2.4.0",
+    "@plantmeatree/channel": "workspace:*",
+    "@plantmeatree/core": "workspace:*",
+    "@plantmeatree/poppy": "workspace:*",
+    "@plantmeatree/shared": "workspace:*",
+    "hono": "^4.13.23",
+    "jose": "^6.2.19",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@cloudflare/vitest-plugin": "^1.10.1",
+    "@cloudflare/workers-types": "^5.20261129.1",
+    "@modelcontextprotocol/client": "^2.4.0",
+    "typescript": "^5.9.3",
+    "vitest": "^5.1.2",
+    "wrangler": "^4.169.1"
+  }
+}

@@ -1,0 +1,6 @@
+# Copy to .dev.vars (gitignored). Secrets for `make dev`; test-mode keys only.
+STRIPE_SECRET_KEY=sk_test_replace_me
+STRIPE_WEBHOOK_SECRET=whsec_replace_me
+RESEND_API_KEY=re_replace_me
+ORDER_LINK_SECRET=dev-only-change-me
+IP_HASH_SALT=dev-only-change-me

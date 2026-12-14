@@ -1,0 +1,6 @@
+{
+  "name": "plantmeatree-auth0-actions",
+  "private": true,
+  "type": "commonjs",
+  "description": "Auth0 Action sources. CommonJS because the Actions runtime loads them that way."
+}

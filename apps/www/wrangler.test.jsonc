@@ -1,0 +1,29 @@
+// Used only by `vitest`: local, in-memory bindings with fake secrets. The real config is rendered by `make config`.
+{
+  "name": "plantmeatree-www-test",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-11-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "d1_databases": [
+    { "binding": "DB", "database_name": "plantmeatree-test", "database_id": "00000000-0000-0000-0000-000000000000" }
+  ],
+  "r2_buckets": [{ "binding": "IMAGES", "bucket_name": "plantmeatree-images-test" }],
+  "kv_namespaces": [{ "binding": "CACHE", "id": "cache-test" }],
+  "vars": {
+    "ORIGIN": "https://www.plantmeatree.test",
+    "AUTH_ISSUER": "https://auth.plantmeatree.test/",
+    "API_AUDIENCE": "https://www.plantmeatree.test",
+    "WEB_CLIENT_ID": "webclient123",
+    "MCP_OBO_CLIENT_ID": "mcp-obo-client",
+    "MCP_GUEST_CLIENT_ID": "mcp-guest-client",
+    "EMAIL_FROM": "plantmeatree <orders@plantmeatree.test>",
+    "BUSINESS_NAME": "plantmeatree",
+    "BUSINESS_ABN": "00 000 000 000",
+    "ECHO_ENABLED": "true",
+    "STRIPE_SECRET_KEY": "sk_test_fake",
+    "STRIPE_WEBHOOK_SECRET": "whsec_test_secret",
+    "RESEND_API_KEY": "re_test_fake",
+    "ORDER_LINK_SECRET": "test-order-link-secret",
+    "IP_HASH_SALT": "test-salt"
+  }
+}
