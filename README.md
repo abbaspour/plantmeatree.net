@@ -4,8 +4,6 @@ An open-source tree-planting store. Pick a tree, a quantity and an optional gift
 
 It runs on Cloudflare Workers (D1, R2, KV) with Auth0 for sign-in, Resend for email and Terraform for all infrastructure.
 
-**Status:** the database, the store API, the Auth0 and Cloudflare infrastructure, the auth proxy, the website, the MCP server (ChatGPT and Claude), the UCP endpoint (Gemini) and Poppy (personal agents such as Muse) are built. [`PLAN.md`](PLAN.md) has the design and a "Build status" section with what is done and what is next.
-
 ## What you need
 
 ### Accounts and tools
